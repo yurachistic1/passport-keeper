@@ -66,3 +66,7 @@ It has been tested on rescans simulated in software from real passport pages, no
 | `app/vendor/` | [pdf.js](https://github.com/mozilla/pdf.js) 6.5.438 (Apache 2.0) and [@cantoo/pdf-lib](https://github.com/cantoo-scribe/pdf-lib) 2.11.1 (MIT), with their licences |
 
 There is no build step. Edit a file and reload the page.
+
+## Licence
+
+[MIT](LICENSE). The libraries in `app/vendor/` keep their own licences, which are included next to them.
