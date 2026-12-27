@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Keeper</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<section id="start" class="start">
+  <div id="start-drop" class="start-drop">
+    <h1>Keep your passport scan up to date</h1>
+    <p>Drop your passport PDF and the scans of newly stamped pages here together, or start with just the passport.</p>
+    <button type="button" class="primary" id="start-pick">Choose files</button>
+    <p class="fine">The file with the most pages is taken as the passport. PDF, JPEG and PNG all work. Nothing leaves this Mac.</p>
+    <p class="problem" id="start-problem" role="alert"></p>
+  </div>
+</section>
+
+<div id="work" class="work" hidden>
+  <header class="bar">
+    <div class="bar-title">
+      <h1 id="doc-name"></h1>
+      <span id="doc-count" class="quiet"></span>
+    </div>
+    <div class="bar-actions">
+      <button type="button" id="undo" title="Undo (⌘Z)">Undo</button>
+      <button type="button" id="redo" title="Redo (⇧⌘Z)">Redo</button>
+      <button type="button" id="open-other">Open another</button>
+      <button type="button" id="save" class="primary" title="Save (⌘S)">Save as new PDF</button>
+    </div>
+  </header>
+
+  <main class="doc" id="doc-panel" aria-label="Document pages">
+    <div class="guide">
+      <span id="guide" role="status"></span>
+      <button type="button" id="guide-compare" hidden></button>
+    </div>
+    <ol class="grid" id="grid"></ol>
+  </main>
+
+  <aside class="tray" id="tray-panel" aria-label="New scans">
+    <div class="tray-head">
+      <h2>New scans</h2>
+      <button type="button" id="add-scans">Add scans</button>
+    </div>
+    <div id="tray"></div>
+    <p class="tray-empty" id="tray-empty">Drop new scans here. You can also drop one straight onto the page it replaces.</p>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<input type="file" id="picker" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" hidden>
+
+<dialog id="viewer" class="viewer" aria-label="Page preview">
+  <header class="viewer-bar">
+    <button type="button" id="view-prev" title="Previous page (←)">Previous</button>
+    <strong id="view-title"></strong>
+    <button type="button" id="view-next" title="Next page (→)">Next</button>
+    <span class="spacer"></span>
+    <button type="button" id="view-action" class="primary"></button>
+    <button type="button" id="view-close">Close</button>
+  </header>
+  <div class="panes" id="panes"></div>
+</dialog>
+
+<dialog id="save-dialog" class="sheet-dialog" aria-labelledby="save-title">
+  <form id="save-form">
+    <h2 id="save-title">Save as new PDF</h2>
+    <ul id="save-summary" class="summary"></ul>
+    <label class="field">
+      <span>File name</span>
+      <input type="text" id="save-name" required autocomplete="off" spellcheck="false">
+    </label>
+    <label class="field">
+      <span>Password <em>optional</em></span>
+      <input type="password" id="save-password" autocomplete="new-password">
+      <small id="save-password-note"></small>
+    </label>
+    <label class="check" id="save-match-row">
+      <input type="checkbox" id="save-match" checked>
+      <span>Scale new pages to the width of the pages they replace
+        <small id="save-match-note"></small></span>
+    </label>
+    <p class="problem" id="save-problem" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" data-close>Cancel</button>
+      <button type="submit" class="primary" id="save-go">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="password-dialog" class="sheet-dialog" aria-labelledby="password-title">
+  <form id="password-form">
+    <h2 id="password-title">Password needed</h2>
+    <p id="password-text"></p>
+    <label class="field">
+      <span>Password</span>
+      <input type="password" id="password-input" autocomplete="off">
+    </label>
+    <p class="problem" id="password-problem" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" data-close>Cancel</button>
+      <button type="submit" class="primary">Open</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="discard-dialog" class="sheet-dialog" aria-labelledby="discard-title">
+  <form id="discard-form">
+    <h2 id="discard-title">Discard your changes?</h2>
+    <p>You haven’t saved the changes to this document. The original file is untouched either way.</p>
+    <div class="dialog-actions">
+      <button type="button" data-close>Keep editing</button>
+      <button type="submit" class="primary">Discard changes</button>
+    </div>
+  </form>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Never commit scans: this folder is a tempting place to leave a passport.
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.tif
+*.tiff
+!/docs/screenshot.png
+
+.DS_Store
+__pycache__/
